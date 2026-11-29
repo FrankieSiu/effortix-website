@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effortix Group — Commercial Fit-out Contractor | Western Australia</title>
+<meta name="description" content="Effortix Group is a WA commercial fit-out contractor. We deliver full fit-out packages as head contractor and take on sub-contract work: warehouse gyprock, renovations, shop make good and solar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:image" content="https://effortixgroup.com/brand.jpg">
+<link rel="canonical" href="https://effortixgroup.com/">
+</head>
+<body class="home">
+
+<!-- ===== NAV ===== -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><img class="logo-plate" src="logo-plate-480.webp" srcset="logo-plate-480.webp 480w, logo-plate-960.webp 960w" sizes="170px" width="960" height="209" alt="Effortix"><small>GROUP</small></a>
+    <ul id="menu">
+      <li><a href="solar.html" class="nav-solar">Solar</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <!-- <li><a href="#projects">Projects</a></li> -->
+      <li><a href="#knowledge">Knowledge</a></li>
+    </ul>
+    <a href="#quote" class="btn">Get a Quote</a>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('show')" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero hero-full" id="top">
+  <figure class="c2p" id="c2p">
+      <div class="c2p-stage">
+        <picture class="c2p-photo">
+          <source media="(max-width: 900px)" type="image/avif" srcset="hero-render-800.avif 800w, hero-render-1600.avif 1600w" sizes="100vw">
+          <source media="(max-width: 900px)" type="image/webp" srcset="hero-render-800.webp 800w, hero-render-1600.webp 1600w" sizes="100vw">
+          <source type="image/avif" srcset="hero-wide-1024.avif 1024w, hero-wide-1600.avif 1600w, hero-wide-2560.avif 2560w" sizes="100vw">
+          <source type="image/webp" srcset="hero-wide-1024.webp 1024w, hero-wide-1600.webp 1600w, hero-wide-2560.webp 2560w" sizes="100vw">
+          <img src="hero-wide-1600.jpg" width="2560" height="1440" fetchpriority="high" decoding="async"
+               alt="Illustrative 3D render of a finished commercial fit-out with shopfront glazing and rooftop solar">
+        </picture>
+        <div class="c2p-cad" aria-hidden="true">
+          <canvas></canvas>
+          <div class="c2p-annot"></div>
+          <svg class="c2p-ucs" viewBox="0 0 60 60"><path d="M10 50 V12 M10 50 H48 M10 12 l-4 8 M10 12 l4 8 M48 50 l-8 -4 M48 50 l-8 4"/><text x="14" y="14">Y</text><text x="44" y="44">X</text></svg>
+        </div>
+        <div class="c2p-scan" aria-hidden="true"></div>
+        <div class="c2p-lens" aria-hidden="true"></div>
+      </div>
+      <figcaption class="c2p-hint">Illustrative render</figcaption>
+    </figure>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="wrap hero-main">
+    <div class="hero-copy">
+      <span class="tag">Commercial fit-out contractor · WA</span>
+      <h1><span class="line"><span>Commercial</span></span><span class="line"><span>fit-outs,</span></span><span class="line"><span class="gold">built right.</span></span></h1>
+      <p class="lead">We take on the whole fit-out as your head contractor — or step in as the sub-contractor for gyprock, renovation and make-good works. Quote in 5 minutes.</p>
+      <div class="ctas">
+        <a href="#" class="btn" data-open-chat>Get a 5-min Quote</a>
+        <a href="#services" class="btn ghost">What we do</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero-stats">
+
+    <div><b>5 min</b><span>Quote turnaround</span></div>
+    <div><b>WA-wide</b><span>Specialist team network</span></div>
+    <div><b>00+</b><span>Projects delivered</span></div>
+    <div><b>00 yrs</b><span>Trade experience</span></div>
+    <span class="build-progress">
+      <span class="bp-track" role="progressbar" aria-label="CAD drawing to finished render" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="bp-fill"></span></span>
+      <span class="bp-label" aria-hidden="true"><span class="bp-stage">CAD · DRAWING</span><span class="bp-pct">0%</span></span>
+      <span class="bp-note">Illustrative render</span>
+    </span>
+  </div>
+</section>
+
+<div class="marquee" aria-label="What we do"><div class="track"><span>Office fit-out</span><i>✦</i><span>Retail</span><i>✦</i><span>Hospitality</span><i>✦</i><span>Medical</span><i>✦</i><span>Warehouse gyprock</span><i>✦</i><span>Home renovation</span><i>✦</i><span>Shop make good</span><i>✦</i><span>Solar</span><i>✦</i><span aria-hidden="true">Office fit-out</span><i>✦</i><span aria-hidden="true">Retail</span><i>✦</i><span aria-hidden="true">Hospitality</span><i>✦</i><span aria-hidden="true">Medical</span><i>✦</i><span aria-hidden="true">Warehouse gyprock</span><i>✦</i><span aria-hidden="true">Home renovation</span><i>✦</i><span aria-hidden="true">Shop make good</span><i>✦</i><span aria-hidden="true">Solar</span><i>✦</i></div></div>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="tag">What we do</span><h2>Services</h2></div>
+      <p>Hand us the whole fit-out, or bring us in for one trade package. Either way, one accountable team.</p>
+    </div>
+
+    <div class="svc-tier">
+      <div class="tier-head"><span class="tier-badge">Main business</span><h3>Full fit-out — head contractor</h3><p>We take the whole package: design coordination, approvals, programme, every trade, handover.</p></div>
+      <div class="grid-4">
+        <div class="svc"><span class="num">01</span><h3>Office</h3><p>Workspaces, meeting rooms, reception and breakout.</p><ul><li>Partitions &amp; ceilings</li><li>Joinery &amp; finishes</li><li>Data, power, HVAC</li></ul></div>
+        <div class="svc"><span class="num">02</span><h3>Retail</h3><p>Shopfronts and interiors to centre-management standards.</p><ul><li>Shopfronts &amp; signage</li><li>Displays &amp; lighting</li><li>After-hours works</li></ul></div>
+        <div class="svc"><span class="num">03</span><h3>Hospitality &amp; Medical</h3><p>Cafés, restaurants and clinics that pass health and fire checks.</p><ul><li>Kitchen &amp; wet areas</li><li>Compliance</li><li>Specialist trades</li></ul></div>
+        <div class="svc"><span class="num">04</span><h3>Refurbishment</h3><p>Upgrade an existing space while the business keeps running.</p><ul><li>Staged works</li><li>Finishes &amp; flooring</li><li>Minimal downtime</li></ul></div>
+      </div>
+    </div>
+
+    <div class="svc-tier">
+      <div class="tier-head"><span class="tier-badge alt">Also available</span><h3>Sub-contract &amp; trade packages</h3><p>For builders, landlords and homeowners who need one trade done properly.</p></div>
+      <div class="grid-4 grid-3x">
+        <div class="svc"><span class="num">05</span><h3>Warehouse Gyprock</h3><p>Large-scale plasterboard for warehouses and industrial sites.</p><ul><li>Office pods &amp; mezzanines</li><li>Fire &amp; acoustic walls</li><li>Ceilings &amp; bulkheads</li></ul></div>
+        <div class="svc"><span class="num">06</span><h3>Home Renovation</h3><p>Interior renovations for homes across Perth.</p><ul><li>Walls &amp; ceilings</li><li>Kitchens &amp; bathrooms</li><li>Patch, set &amp; paint</li></ul></div>
+        <div class="svc"><span class="num">07</span><h3>Shop Make Good</h3><p>Return a tenancy to lease condition at the end of a lease.</p><ul><li>Strip-out</li><li>Reinstatement</li><li>Landlord handover</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLAR BANNER ===== -->
+<section class="solar-banner">
+  <div class="wrap">
+    <div>
+      <span class="tag">Now installing</span>
+      <h2>Solar for WA homes &amp; businesses</h2>
+      <p>Rebates, products and how a proper install is done — all explained.</p>
+    </div>
+    <a href="solar.html" class="btn">Explore Solar →</a>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about about-steel" id="about" data-bg="EFFORTIX">
+  <div class="metal-glint" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="about-emboss" src="logo-emboss-1400.webp" srcset="logo-emboss-700.webp 700w, logo-emboss-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="513" alt="Effortix logo embossed in weathered steel" loading="lazy" decoding="async">
+    <div>
+      <span class="tag">Who we are</span>
+      <h2>Head contractor.<br>Trusted sub-con.</h2>
+      <p>[Placeholder] Our main work is commercial fit-out: we take the whole package, run the programme and manage every trade — the role a builder plays, sized for tenancies.</p>
+      <p>[Placeholder] We also work for builders and other contractors as a sub-contractor — warehouse gyprock, home renovations, shop make good. We started on the tools in plasterboard, so our prices and programmes are realistic.</p>
+      <div class="values">
+        <div><b>One contact</b><span>Single point of accountability</span></div>
+        <div><b>Clear pricing</b><span>Itemised, no surprises</span></div>
+        <div><b>On programme</b><span>Realistic timelines</span></div>
+        <div><b>Compliant</b><span>Licensed &amp; insured trades</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="tag">How it works</span><h2>Our Process</h2></div>
+      <p>A simple path from first call to keys in hand.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>Consult</h4><p>Site visit, brief, budget and timeline.</p></div>
+      <div class="step"><h4>Design &amp; Quote</h4><p>Layout, scope and an itemised price.</p></div>
+      <div class="step"><h4>Approvals</h4><p>Landlord, council and building permits.</p></div>
+      <div class="step"><h4>Construct</h4><p>Trades coordinated on a set programme.</p></div>
+      <div class="step"><h4>Handover</h4><p>Defects check, certificates, warranty.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<!-- Projects hidden until real project photos are ready: remove the "hidden" attribute and restore the two nav links -->
+<section class="projects" id="projects" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="tag">Our work</span><h2>Projects</h2></div>
+      <p>[Add real project photos and details when available]</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj"><div class="img-ph">Project photo</div><h4>Project Name</h4><span>Office · Perth CBD · 000 m²</span></div>
+      <div class="proj"><div class="img-ph">Project photo</div><h4>Project Name</h4><span>Retail · Suburb · 000 m²</span></div>
+      <div class="proj"><div class="img-ph">Project photo</div><h4>Project Name</h4><span>Hospitality · Suburb · 000 m²</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KNOWLEDGE ===== -->
+<section id="knowledge">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="tag">Fit-out knowledge</span><h2>Guides &amp; Insights</h2></div>
+      <p>Plain-English guides for tenants and business owners planning a fit-out.</p>
+    </div>
+    <div class="kb-filters" id="kbFilters"></div>
+    <div class="kb-grid" id="kbGrid"></div>
+  </div>
+</section>
+
+<!-- ===== QUOTE ===== -->
+<section class="quote" id="quote">
+  <div class="wrap">
+    <div class="info">
+      <span class="tag">Start your project</span>
+      <h2>Request a Quote</h2>
+      <p>Tell us about your project and get a quote in 5 minutes. A site visit follows to confirm the final price.</p>
+      <div class="contact-line"><small>Phone</small><a href="tel:+61000000000">04XX XXX XXX</a></div>
+      <div class="contact-line"><small>Email</small><a href="mailto:info@effortix.com.au">info@effortix.com.au</a></div>
+      <div class="contact-line"><small>Area</small><span>Perth Metro &amp; regional WA</span></div>
+      <div class="contact-line"><small>ABN</small><span>00 000 000 000</span></div>
+    </div>
+    <form id="quoteForm">
+      <div><label>Name *</label><input name="name" required></div>
+      <div><label>Company</label><input name="company"></div>
+      <div><label>Email *</label><input name="email" type="email" required></div>
+      <div><label>Phone</label><input name="phone"></div>
+      <div><label>Project type</label>
+        <select name="type"><optgroup label="Full fit-out (head contractor)"><option>Office fit-out</option><option>Retail fit-out</option><option>Hospitality fit-out</option><option>Medical fit-out</option><option>Refurbishment</option></optgroup><optgroup label="Sub-contract / trade package"><option>Warehouse / industrial gyprock</option><option>Partitions &amp; ceilings</option><option>Home renovation</option><option>Shop make good / reinstatement</option></optgroup><optgroup label="Solar"><option>Solar — Residential</option><option>Solar — Commercial</option></optgroup><option>Other</option></select></div>
+      <div><label>Approx. size (m²)</label><input name="size" placeholder="e.g. 250"></div>
+      <div><label>Suburb</label><input name="suburb"></div>
+      <div><label>Target start</label><input name="start" placeholder="e.g. Feb 2027"></div>
+      <div class="full"><label>Project details</label><textarea name="details" placeholder="Scope, budget range, landlord requirements…"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Send Enquiry</button></div>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="#top" class="logo"><img class="logo-plate" src="logo-plate-480.webp" srcset="logo-plate-480.webp 480w, logo-plate-960.webp 960w" sizes="250px" width="960" height="209" alt="Effortix" loading="lazy"><small>GROUP</small></a>
+      <p style="margin-top:16px;max-width:340px">Commercial fit-out contractor and sub-contractor across Western Australia — gyprock, renovation, make good and solar.</p>
+    </div>
+    <div><h4>Site</h4><ul><li><a href="#services">Services</a></li><li><a href="solar.html">Solar</a></li><li><a href="#about">About</a></li><li><a href="#knowledge">Knowledge</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>04XX XXX XXX</li><li>info@effortix.com.au</li><li>Perth, WA</li></ul></div>
+    <div class="copy">© 2026 Effortix Group [Pty Ltd]. All rights reserved. · ABN 00 000 000 000</div>
+  </div>
+</footer>
+
+<!-- Article modal -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box"><button class="modal-close" onclick="closeModal()">×</button><div id="modalBody"></div></div>
+</div>
+
+<script>
+/* ===== Knowledge articles — add / edit here ===== */
+const ARTICLES = [
+  { cat:"Planning", title:"Cat A vs Cat B fit-out", summary:"What the landlord delivers, and what you pay for.",
+    body:`<p>A <b>Cat A</b> fit-out is the base finish a landlord provides: ceilings, lighting, basic power, HVAC and finished floors — a blank but usable space.</p>
+<p>A <b>Cat B</b> fit-out is what makes it yours: partitions, meeting rooms, kitchen, joinery, data, furniture and branding.</p>
+<p>[Expand with WA examples and typical inclusions]</p>` },
+  { cat:"Cost", title:"What does a fit-out cost per m²?", summary:"The main cost drivers and how to budget.",
+    body:`<p>Cost depends on finish level, services changes (electrical, HVAC, fire), and how much the existing layout changes.</p>
+<ul><li>Base / refresh</li><li>Mid-range</li><li>High-end</li></ul>
+<p>[Add Perth price ranges once confirmed]</p>` },
+  { cat:"Approvals", title:"Permits you may need in WA", summary:"Landlord approval, building permit and more.",
+    body:`<p>Most commercial fit-outs need landlord approval of drawings. Structural, fire or change-of-use works may also need a building permit from the local council.</p>
+<p>[Add detail: certifier, BCA / NCC compliance, occupancy permit]</p>` },
+  { cat:"Planning", title:"How long does a fit-out take?", summary:"Typical timeline from brief to handover.",
+    body:`<p>Allow time for design, pricing and approvals before work starts on site — this stage often takes as long as construction.</p>
+<p>[Add typical week ranges by project size]</p>` },
+  { cat:"Construction", title:"Partitions & ceilings explained", summary:"Stud walls, acoustic ratings and ceiling types.",
+    body:`<p>Plasterboard partitions on steel stud are the standard for commercial interiors. Insulation and extra layers improve acoustic performance; fire-rated board is used where the code requires it.</p>
+<p>Ceilings are usually suspended grid (easy access to services) or set plasterboard (cleaner finish).</p>
+<p>[Expand with Rw ratings, FRL, bulkheads]</p>` },
+  { cat:"Solar", title:"What size solar system do I need?", summary:"Matching system size to your power bill and roof.",
+    body:`<p>System size (kW) depends on how much power you use, when you use it, and how much roof faces north, east or west.</p>
+<p>[Add typical WA household sizes and a simple bill-to-kW guide]</p>` },
+  { cat:"Solar", title:"Solar & battery rebates in WA", summary:"STCs, battery incentives and export payments.",
+    body:`<p>Small-scale technology certificates (STCs) reduce the upfront cost of rooftop solar. WA households can also be paid for exported power, and battery incentives may apply.</p>
+<p>[Verify current amounts and eligibility before publishing]</p>` },
+  { cat:"Solar", title:"Solar for new builds", summary:"Why installing at handover makes sense.",
+    body:`<p>Installing on a new home avoids retrofitting later and lets the system start saving from day one. Talk to us before handover to plan panel layout and switchboard space.</p>
+<p>[Add builder / estate package details]</p>` },
+  { cat:"Lease", title:"Make good: what's required?", summary:"Ending a lease without disputes.",
+    body:`<p>Your lease defines the make good obligation — often returning the space to its original condition. Check the clause early and get a written scope agreed with the landlord.</p>
+<p>[Add checklist]</p>` }
+];
+
+const cats = ["All", ...new Set(ARTICLES.map(a=>a.cat))];
+let current = "All";
+const grid = document.getElementById("kbGrid"), filters = document.getElementById("kbFilters");
+
+function renderFilters(){
+  filters.innerHTML = cats.map(c=>`<button class="${c===current?'on':''}" data-c="${c}">${c}</button>`).join("");
+  filters.querySelectorAll("button").forEach(b=>b.onclick=()=>{current=b.dataset.c;renderFilters();renderGrid();});
+}
+function renderGrid(){
+  grid.innerHTML = ARTICLES.map((a,i)=>({a,i})).filter(x=>current==="All"||x.a.cat===current)
+    .map(({a,i})=>`<div class="kb" data-i="${i}"><span class="cat">${a.cat}</span><h3>${a.title}</h3><p>${a.summary}</p><span class="more">Read guide →</span></div>`).join("");
+  grid.querySelectorAll(".kb").forEach(el=>el.onclick=()=>openModal(+el.dataset.i));
+}
+function openModal(i){
+  const a = ARTICLES[i];
+  document.getElementById("modalBody").innerHTML = `<span class="tag">${a.cat}</span><h2>${a.title}</h2>${a.body}<p style="margin-top:24px"><a href="#quote" class="btn" onclick="closeModal()">Talk to us about your project</a></p>`;
+  document.getElementById("modal").classList.add("open");
+}
+function closeModal(){ document.getElementById("modal").classList.remove("open"); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+renderFilters(); renderGrid();
+
+/* Close mobile menu after click */
+document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>document.getElementById("menu").classList.remove("show"));
+
+/* Quote form — placeholder (connect to Formspree / email backend when hosting) */
+document.getElementById("quoteForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const msg = document.getElementById("formMsg");
+  msg.style.display="block";
+  msg.textContent = "Form not connected yet — for now please email info@effortix.com.au. (Connect a form service when the site goes live.)";
+});
+</script>
+<script src="hero-c2p.js" defer></script>
+<script src="nav.js"></script>
+<script src="fx.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
