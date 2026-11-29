@@ -653,3 +653,70 @@
   @media (max-width:900px){
     .hero-full .c2p-hint{left:12px;right:auto;bottom:10px}
   }
+
+  /* =====================================================================
+     APPLE-STYLE SCROLL EFFECTS
+     ===================================================================== */
+  /* ---- 1. hero shrinks into a card ---- */
+  @media (prefers-reduced-motion:no-preference){
+    .hero-full .c2p-stage{transform:scale(var(--hs,1));border-radius:var(--hr,0px);transform-origin:50% 42%;will-change:transform;
+      box-shadow:0 30px 80px rgba(0,0,0,calc(var(--hp,0) * .55))}
+    @media (min-width:901px){
+      .hero-full .hero-main{transform:translate3d(0,var(--ht,0px),0);opacity:var(--ho,1);will-change:transform,opacity}
+    }
+  }
+
+  /* ---- 2. stacking service cards ---- */
+  #services .svc-tier{margin-bottom:72px}
+  #services .stack{position:relative;display:block;padding-bottom:6vh}
+  #services .scard{position:sticky;top:calc(104px + var(--i) * 22px);display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
+    min-height:420px;margin:0 0 28px;padding:46px 50px;border-radius:26px;overflow:hidden;transform-origin:50% 0;will-change:transform;
+    transition:box-shadow .3s}
+  #services .scard::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:#05100c;opacity:var(--dim,0)}
+  #services .scard.dark{background:linear-gradient(160deg,#1f3a2f 0%,#13261f 55%,#0f1f19 100%);color:#e7f0ea;border:1px solid rgba(231,240,234,.12);
+    box-shadow:0 -18px 46px rgba(0,0,0,.22)}
+  #services .scard.light{background:#fff;color:var(--ink);border:1px solid #d3ddd0;box-shadow:0 -18px 46px rgba(19,38,31,.12)}
+  #services .scard.dark:hover{background:linear-gradient(160deg,#22403a 0%,#15291f 55%,#0f1f19 100%)}
+  #services .scard.light:hover{background:#fff}
+  #services .scard .scard-body{position:relative;z-index:1}
+  #services .scard-kicker{display:inline-block;font:700 11px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  #services .scard.light .scard-kicker{color:#8a6a00}
+  #services .scard .num{position:static;display:block;margin:10px 0 6px;font:800 clamp(76px,8vw,116px)/.88 "Barlow Condensed",sans-serif;
+    color:transparent;-webkit-text-stroke:1.5px var(--accent);transform:none}
+  #services .scard.light .num{-webkit-text-stroke-color:#c49a00}
+  #services .scard h3{margin:0 0 12px;font-size:clamp(34px,4vw,54px);line-height:1}
+  #services .scard p{font-size:17px;line-height:1.55;max-width:440px}
+  #services .scard.dark p{color:#b9c9be}
+  #services .scard.light p{color:#4a524d}
+  #services .scard ul{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:22px;list-style:none}
+  #services .scard li{font:600 13px/1 Inter,sans-serif;padding:9px 13px;border-radius:999px;letter-spacing:.02em}
+  #services .scard li::before{content:none}
+  #services .scard.dark li{color:#e7f0ea;border:1px solid rgba(231,240,234,.22);background:rgba(255,255,255,.04)}
+  #services .scard.light li{color:var(--ink);border:1px solid #cbd6c8;background:#f6f8f5}
+  #services .scard::after{z-index:5}
+  /* CAD drawing panel */
+  #services .scard-art{position:relative;z-index:1;margin:0;align-self:stretch;display:grid;place-items:center;border-radius:18px;padding:26px}
+  #services .scard.dark .scard-art{color:#cfe0d6;border:1px solid rgba(231,240,234,.12);
+    background:linear-gradient(rgba(207,224,214,.07) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(207,224,214,.07) 1px,transparent 1px) 0 0/22px 22px,rgba(0,0,0,.2)}
+  #services .scard.light .scard-art{color:#1c2c25;border:1px solid #dfe6dc;
+    background:linear-gradient(rgba(19,38,31,.06) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(19,38,31,.06) 1px,transparent 1px) 0 0/22px 22px,#f7f9f6}
+  #services .scard-art svg{width:100%;max-width:440px;height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  #services .scard-art .a{stroke:var(--accent)}
+  #services .scard.light .scard-art .a{stroke:#c49a00}
+  #services .scard-art .d{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.45,0,.2,1) calc(var(--k,0) * 110ms + 150ms)}
+  #services .scard.drawn .scard-art .d{stroke-dashoffset:0}
+  #services .scard-art .t{fill:currentColor;stroke:none;font:600 8.5px Inter,sans-serif;letter-spacing:.14em;text-anchor:middle;opacity:0;transition:opacity .6s 1.1s}
+  #services .scard.drawn .scard-art .t{opacity:.7}
+  @media (max-width:900px){
+    #services .scard{grid-template-columns:1fr;gap:20px;min-height:0;padding:28px 24px 24px;border-radius:22px;top:calc(84px + var(--i) * 12px);margin-bottom:22px}
+    #services .scard .num{font-size:66px;margin:8px 0 4px}
+    #services .scard h3{font-size:34px}
+    #services .scard p{font-size:16px}
+    #services .scard ul{margin-top:16px}
+    #services .scard-art{padding:16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #services .scard-art .d{stroke-dashoffset:0;transition:none}
+    #services .scard-art .t{opacity:.7;transition:none}
+  }
+  #services .scard.dark,#services .scard.dark:hover{background-color:#13261f}   /* solid base so the nav reads it as a dark surface */

@@ -193,8 +193,9 @@
   /* ---------- x-ray lens after the build ---------- */
   function lensAt(e, on) {
     const r = stage.getBoundingClientRect();
-    stage.style.setProperty("--lx", (e.clientX - r.left) + "px");
-    stage.style.setProperty("--ly", (e.clientY - r.top) + "px");
+    const k = (r.width / stage.offsetWidth) || 1;                   // hero may be scaled by the scroll effect
+    stage.style.setProperty("--lx", ((e.clientX - r.left) / k) + "px");
+    stage.style.setProperty("--ly", ((e.clientY - r.top) / k) + "px");
     stage.style.setProperty("--lr", on ? (coarse ? "78px" : "110px") : "0px");
     stage.classList.toggle("lens-on", !!on);
   }
