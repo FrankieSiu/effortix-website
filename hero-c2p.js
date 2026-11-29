@@ -14,11 +14,6 @@
   const ctx = cv.getContext("2d");
   const annot = root.querySelector(".c2p-annot");
   const img = root.querySelector(".c2p-photo img");
-  const bar = document.querySelector(".build-progress");
-  const barFill = bar && bar.querySelector(".bp-fill");
-  const barTrack = bar && bar.querySelector(".bp-track");
-  const barStage = bar && bar.querySelector(".bp-stage");
-  const barPct = bar && bar.querySelector(".bp-pct");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const coarse = matchMedia("(pointer: coarse)").matches;
   const mobile = matchMedia("(max-width: 900px)");
@@ -105,7 +100,7 @@
     const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", `0 0 ${sw} ${sh}`); annot.appendChild(svg);
     const P = (p) => [p[0] * sc + ox, p[1] * sc + oy];
     const sr = stage.getBoundingClientRect(), blocked = [];
-    document.querySelectorAll(".hero-copy, .hero-stats, .bp-label, .bp-note, .c2p-hint").forEach((el) => {
+    document.querySelectorAll(".hero-copy, .hero-stats, .c2p-hint").forEach((el) => {
       const r = el.getBoundingClientRect(); if (!r.width) return;
       const b = { l: r.left - sr.left - 10, r: r.right - sr.left + 10, t: r.top - sr.top - 10, b: r.bottom - sr.top + 10 };
       if (b.r > 0 && b.l < sw && b.b > 0 && b.t < sh) blocked.push(b);
@@ -156,23 +151,6 @@
 
   /* ---------- timeline ---------- */
   let raf = 0, t0 = 0, phase = "idle", ready = false;
-  // progress bar under the hero: one line for the whole sequence (drawing → rendering → built)
-  let lastPct = -1, lastVt = "";
-  const SR = { "CAD · DRAWING": "CAD drawing", "CAD · COMPLETE": "CAD complete", "LOADING RENDER": "Loading render", "RENDERING": "Rendering" };
-  function setProgress(stageText, p) {
-    if (!bar) return;
-    const pct = Math.max(0, Math.min(100, Math.round(p * 100)));
-    const s = pct / 100, done = pct >= 100;
-    barFill.style.transform = `scaleX(${s.toFixed(3)})`;
-    barFill.style.setProperty("--inv", (1 / Math.max(s, 0.01)).toFixed(3));   // keeps the glow dot round
-    bar.classList.toggle("empty", pct < 1);
-    bar.classList.toggle("done", done);
-    if (barStage.textContent !== stageText) barStage.textContent = stageText;
-    if (pct !== lastPct) { barPct.textContent = pct + "%"; barTrack.setAttribute("aria-valuenow", pct); lastPct = pct; }
-    const vt = done ? "Complete" : (SR[stageText] || stageText) + " " + pct + "%";
-    if (vt !== lastVt) { barTrack.setAttribute("aria-valuetext", vt); lastVt = vt; }
-  }
-  const TOTAL = () => WIPE_AT + WIPE_MS;
   const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   function watchImage() {
     ready = false;
@@ -184,21 +162,18 @@
     cancelAnimationFrame(raf); phase = "built";
     stage.style.setProperty("--wipe", "100%");
     root.classList.remove("drawing", "rendering"); root.classList.add("annot-on", "built");
-    draw(Infinity); setProgress(coarse ? "BUILT ✓ · TOUCH TO X-RAY" : "BUILT ✓ · HOVER TO X-RAY", 1);
+    draw(Infinity);
   }
   function frame(now) {
     const t = now - t0;
     if (t < WIPE_AT || !ready) {
       draw(t);
-      const drawing = t < DRAW_END;
-      setProgress(drawing ? "CAD · DRAWING" : (ready ? "CAD · COMPLETE" : "LOADING RENDER"), Math.min(t, WIPE_AT) / TOTAL());
       if (t > DRAW_END - 700) root.classList.add("annot-on");
       if (!ready && t >= WIPE_AT) t0 = now - WIPE_AT;                   // hold until the photo is decoded
       raf = requestAnimationFrame(frame); return;
     }
     if (phase !== "rendering") { phase = "rendering"; draw(Infinity); root.classList.add("rendering"); }
     const w = Math.min(1, (t - WIPE_AT) / WIPE_MS);
-    setProgress("RENDERING", (WIPE_AT + (t - WIPE_AT)) / TOTAL());
     stage.style.setProperty("--wipe", (ease(w) * 100).toFixed(2) + "%");
     if (w < 1) { raf = requestAnimationFrame(frame); return; }
     finish();
@@ -206,7 +181,7 @@
   function start() {
     cancelAnimationFrame(raf);
     root.classList.remove("built", "rendering", "annot-on"); root.classList.add("drawing");
-    stage.style.setProperty("--wipe", "0%"); phase = "drawing"; setProgress("CAD · DRAWING", 0);
+    stage.style.setProperty("--wipe", "0%"); phase = "drawing";
     if (reduce) { finish(); return; }
     t0 = performance.now(); raf = requestAnimationFrame(frame);
   }
@@ -235,7 +210,7 @@
     stage.style.setProperty("--lr", "0px"); stage.classList.remove("lens-on");
   }));
   const cap = root.querySelector(".c2p-hint");
-  if (cap) cap.textContent = "Illustrative render";
+  if (cap) cap.textContent = coarse ? "Illustrative render · touch to x-ray the CAD" : "Illustrative render · hover to x-ray the CAD";
 
   /* ---------- boot ---------- */
   const kind = () => (mobile.matches ? "card" : "wide");

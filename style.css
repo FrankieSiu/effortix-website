@@ -620,8 +620,6 @@
   .hero-stats .bp-track{position:absolute;inset:0;display:block;overflow:visible}
   .hero-stats .bp-note{position:absolute;right:0;bottom:12px;white-space:nowrap;
     font:500 11px/1 Inter,sans-serif;letter-spacing:.04em;color:rgba(231,240,234,.82);text-shadow:0 1px 6px rgba(0,0,0,.7)}
-  .c2p.js .c2p-hint{display:none}                                   /* caption lives in the bar when JS runs */
-  .c2p:not(.js) ~ .hero-stats .build-progress{display:none}         /* no JS: no bar, the figure caption shows */
   @media (max-width:900px){.hero-stats .bp-note{bottom:10px;font-size:10px}}
 
   /* ===== NAV: Solar first, in its own colour ===== */
@@ -645,3 +643,13 @@
   header.scrolled.on-gold .nav ul a.nav-solar{color:#4a3200;text-shadow:none}
   header.scrolled.on-gold .nav ul a.nav-solar:hover{color:var(--ink)}
   header.scrolled.on-gold .nav .btn{box-shadow:0 0 0 2px rgba(19,38,31,.85)}
+
+  /* ===== HERO CAPTION (progress bar removed) ===== */
+  .hero-stats .build-progress{display:none}
+  @media (min-width:901px){
+    /* align with the content edge, just above the stats line */
+    .hero-full .c2p-hint{right:max(24px,calc((100% - 1180px) / 2 + 24px));bottom:150px}
+  }
+  @media (max-width:900px){
+    .hero-full .c2p-hint{left:12px;right:auto;bottom:10px}
+  }
